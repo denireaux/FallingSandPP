@@ -16,4 +16,6 @@ add_executable(fallingsand
   src/main.cpp
   src/Particle.cpp
   src/Factory.cpp)
+enable_testing()
+add_test(NAME run COMMAND FallingSandPP)
 target_link_libraries(fallingsand raylib)

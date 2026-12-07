@@ -31,6 +31,7 @@ protected:
     bool touches(const Grid& grid, ParticleType t) const;
 
     void tryDiagonalMovement(Grid& grid);
+    bool tryWetSelf(Grid& grid);
 };
 
 std::unique_ptr<Particle> createParticle(ParticleType type, int x, int y);

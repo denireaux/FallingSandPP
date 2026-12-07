@@ -27,7 +27,6 @@ int main() {
     const int brush = 9;
 
     while (!WindowShouldClose()) {
-        // Switch particle type
         if (IsKeyPressed(KEY_ONE)) current = ParticleType::Sand;
         if (IsKeyPressed(KEY_TWO)) current = ParticleType::Water;
         if (IsKeyPressed(KEY_THREE)) current = ParticleType::WetSand;
@@ -41,14 +40,7 @@ int main() {
         }
 
         // Input: paint a circle of particles
-        if (IsMouseButtonDown(MOUSE_BUTTON_LEFT)) {
-            Vector2 m = GetMousePosition();
-            int mx = (int)m.x, my = H - 1 - (int)m.y; // screen is y-down, sim is y-up
-            for (int dx = -brush; dx <= brush; dx++)
-                for (int dy = -brush; dy <= brush; dy++)
-                    if (dx * dx + dy * dy <= brush * brush && grid.isEmpty(mx + dx, my + dy))
-                        grid.set(mx + dx, my + dy, createParticle(current, mx + dx, my + dy));
-        }
+        if (IsMouseButtonDown(MOUSE_BUTTON_LEFT)) grid.paintOnGrid(brush, grid, current, H);
 
         // Update: bottom-up, alternating x direction each frame
         grid.frame++;

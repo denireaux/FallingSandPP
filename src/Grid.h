@@ -19,7 +19,6 @@ public:
     bool isEmpty(int x, int y) const { return inBounds(x, y) && !cells[idx(x, y)]; }
     Particle* get(int x, int y) const { return inBounds(x, y) ? cells[idx(x, y)].get() : nullptr; }
 
-    // Replacing a cell destroys whatever was there.
     void set(int x, int y, std::unique_ptr<Particle> p) { cells[idx(x, y)] = std::move(p); }
 
     void move(int x, int y, int nx, int ny) {
@@ -33,6 +32,15 @@ public:
         std::swap(cells[idx(x, y)], cells[idx(nx, ny)]);
         if (auto* a = get(x, y))   { a->x = x;  a->y = y; }
         if (auto* b = get(nx, ny)) { b->x = nx; b->y = ny; }
+    }
+
+    void paintOnGrid(int brush, Grid& grid, ParticleType current, int H) {
+        Vector2 m = GetMousePosition();
+        int mx = (int)m.x, my = H - 1 - (int)m.y;
+            for (int dx = -brush; dx <= brush; dx++)
+                for (int dy = -brush; dy <= brush; dy++)
+                    if (dx * dx + dy * dy <= brush * brush && grid.isEmpty(mx + dx, my + dy))
+                        grid.set(mx + dx, my + dy, createParticle(current, mx + dx, my + dy));
     }
 
 private:
