@@ -27,4 +27,4 @@ jobs:
 
     - name: Smoke test
       working-directory: ${{github.workspace}}/build
-      run: xvfb-run -a timeout 5 ./my_app || [ $? -eq 124 ]
+      run: xvfb-run -a timeout 5 ./FallingSandPP || [ $? -eq 124 ]
