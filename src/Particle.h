@@ -3,7 +3,7 @@
 #include <memory>
 #include "raylib.h"
 
-enum class ParticleType { Sand, Water, WetSand, Lava };
+enum class ParticleType { Sand, Water, WetSand, Lava, Steam };
 
 class Grid;
 
