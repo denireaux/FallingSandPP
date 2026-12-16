@@ -8,6 +8,7 @@ const char* typeName(ParticleType t) {
         case ParticleType::Sand:    return "Sand";
         case ParticleType::Water:   return "Water";
         case ParticleType::WetSand: return "Wet Sand";
+        case ParticleType::Lava:    return "Lava";
     }
     return "?";
 }
@@ -30,10 +31,11 @@ int main() {
         if (IsKeyPressed(KEY_ONE)) current = ParticleType::Sand;
         if (IsKeyPressed(KEY_TWO)) current = ParticleType::Water;
         if (IsKeyPressed(KEY_THREE)) current = ParticleType::WetSand;
+        if (IsKeyPressed(KEY_FOUR)) current = ParticleType::Lava;
 
         float wheel = GetMouseWheelMove();
         if (wheel != 0) {
-            int count = 3; // number of placeable types
+            int count = 4; // number of placeable types
             int i = static_cast<int>(current);
             i = (i + (wheel > 0 ? 1 : -1) + count) % count;
             current = static_cast<ParticleType>(i);
