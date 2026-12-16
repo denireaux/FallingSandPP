@@ -3,7 +3,7 @@
 #include <memory>
 #include "raylib.h"
 
-enum class ParticleType { Sand, Water, WetSand };
+enum class ParticleType { Sand, Water, WetSand, Lava };
 
 class Grid;
 
@@ -13,6 +13,7 @@ public:
     float velocity = 0.f;
     bool willSink = false;
     bool isStatic = false;
+    bool ishot = false;
     uint32_t lastFrame = 0;
 
     Particle(int x, int y, ParticleType type) : x(x), y(y), type(type) {}
